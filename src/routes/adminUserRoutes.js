@@ -6,7 +6,6 @@ import {
   updateUser,
 } from "../controllers/adminControllers.js";
 import { authorizePermission, checkUserActive, verifyToken } from "../middlewares/authMiddleware.js";
-
 const router = express.Router();
 
 router.post(

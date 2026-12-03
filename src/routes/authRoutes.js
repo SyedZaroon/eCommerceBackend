@@ -7,6 +7,7 @@ import {
   updateAccount,
 } from "../controllers/authControllers.js";
 import { checkUserActive, verifyToken } from "../middlewares/authMiddleware.js";
+
 const router = express.Router();
 
 router.post("/login",  loginUser);

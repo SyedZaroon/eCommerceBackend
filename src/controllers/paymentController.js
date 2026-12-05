@@ -167,6 +167,20 @@ export const initiatePayment = async (req, res) => {
     });
   } catch (error) {
     console.error("Initiate payment error:", error);
+    if (mongoose.isValidObjectId(req.body?.orderId)) {
+      try {
+        await Order.findOneAndUpdate(
+          {
+            _id: req.body.orderId,
+            paymentMethod: "Stripe",
+            paymentStatus: { $ne: "Paid" },
+          },
+          { $set: { paymentStatus: "Failed" } },
+        );
+      } catch (updateError) {
+        console.error("Unable to mark Stripe order payment as failed:", updateError);
+      }
+    }
     return res.status(500).json({
       success: false,
       message: error.message || "Failed to initiate payment",

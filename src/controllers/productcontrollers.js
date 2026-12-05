@@ -41,7 +41,7 @@ export const createProduct = async (req, res) => {
     const uploadResponse = await imagekit.upload({
       file: req.file.buffer,
       fileName: `product_${Date.now()}_${req.file.originalname}`,
-      folder: "/eCommerce/products",
+      folder: process.env.IMAGEKIT_PRODUCTS_FOLDER,
     });
 
     const slug = await convertToSlug(title);
@@ -288,7 +288,7 @@ export const getProductById = async (req, res) => {
         const uploadResponse = await imagekit.upload({
           file: req.file.buffer,
           fileName: `product_${Date.now()}_${req.file.originalname}`,
-          folder: "/eCommerce/products",
+          folder: process.env.IMAGEKIT_PRODUCTS_FOLDER,
         });
         updates.productImg = uploadResponse.url;
       }

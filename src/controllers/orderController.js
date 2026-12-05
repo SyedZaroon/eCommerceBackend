@@ -366,6 +366,30 @@ export const updateOrder = async (req, res) => {
       });
     }
 
+    if (
+      order.paymentMethod === "Stripe" &&
+      body.paymentStatus === "Paid" &&
+      order.paymentStatus !== "Paid"
+    ) {
+      return res.status(409).json({
+        success: false,
+        message: "Stripe payment status can only be confirmed by Stripe.",
+      });
+    }
+
+    const nextPaymentStatus = body.paymentStatus ?? order.paymentStatus;
+    const nextOrderStatus = body.orderStatus ?? order.orderStatus;
+    if (
+      order.paymentMethod === "Stripe" &&
+      ["Processing", "Shipped", "Delivered"].includes(nextOrderStatus) &&
+      nextPaymentStatus !== "Paid"
+    ) {
+      return res.status(409).json({
+        success: false,
+        message: "A Stripe order cannot enter fulfillment until payment is confirmed.",
+      });
+    }
+
     const userInfoUpdates = { ...body.userInfo };
     if (body.customerName !== undefined) userInfoUpdates.fullName = body.customerName;
     if (body.customerEmail !== undefined) userInfoUpdates.email = body.customerEmail;
@@ -525,6 +549,12 @@ export const addOrderItems = async (req, res) => {
     }
 
     const body = parsed.data;
+    if (body.paymentMethod === "Stripe" && !process.env.STRIPE_SECRET_KEY) {
+      return res.status(503).json({
+        success: false,
+        message: "Stripe payments are not configured. Please try another payment method.",
+      });
+    }
 
     let account;
     if (req.user?.userId) {

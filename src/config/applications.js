@@ -1,11 +1,11 @@
 export const APPLICATIONS = {
   client: {
-    origin: "http://localhost:3000",
+    origin: process.env.CLIENT_URL,
     cookieName: "clientToken",
     roles: ["Admin", "Manager", "Customer"],
   },
   dashboard: {
-    origin: "http://localhost:5173",
+    origin: process.env.DASHBOARD_URL,
     cookieName: "dashboardToken",
     roles: ["Admin", "Manager"],
   },

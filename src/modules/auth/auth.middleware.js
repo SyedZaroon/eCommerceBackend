@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-import User from "../models/userModel.js";
-import { PERMISSIONS } from "../config/roles.js"; 
-import { getApplication } from "../config/applications.js";
+import User from "../user/user.model.js";
+import { PERMISSIONS } from "../../config/roles.js"; 
+import { getApplication } from "../../config/applications.js";
 
 // 1. Active Status Check Middleware
 export const checkUserActive = async (req, res, next) => {

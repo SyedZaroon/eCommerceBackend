@@ -1,7 +1,8 @@
-import User from "../models/userModel.js";
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { APPLICATIONS, getApplication } from "../config/applications.js";
+import { APPLICATIONS, getApplication } from "../../config/applications.js";
+import userModel from "../user/user.model.js";
 
 const cookieOptions = {
   httpOnly: true,
@@ -19,7 +20,7 @@ export const loginUser = async (req, res) => {
 
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const user = await userModel.findOne({ email });
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -93,13 +94,13 @@ export const registerCustomer = async (req, res) => {
       return res.status(400).json({ message: "Please add all required fields" });
     }
 
-    const existingUser = await User.findOne({ email });
+    const existingUser = await userModel.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ message: "User already exists" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const customer = await User.create({
+    const customer = await userModel.create({
       name,
       email,
       password: hashedPassword,

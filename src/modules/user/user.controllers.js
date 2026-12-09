@@ -1,4 +1,4 @@
-import User from "../models/userModel.js";
+import User from "./user.model.js";
 import bcrypt from "bcryptjs";
 
 export const createUser = async (req, res) => {

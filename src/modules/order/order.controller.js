@@ -1,18 +1,18 @@
 import mongoose from "mongoose";
-import Order from "../models/orderModel.js";
-import Product from "../models/productModel.js";
-import User from "../models/userModel.js";
+import Order from "./order.model.js";
+import Product from "../product/product.model.js";
+import User from "../user/user.model.js";
 import {
   createOrderSchema,
   updateOrderSchema,
-} from "../services/zodValidation.js";
-import { roundMoney } from "../utils/roundMoney.js";
-import { getCurrency } from "../utils/getCurrency.js";
+} from "../../common/zodValidation.js";
+import { roundMoney } from "../../common/utils/roundMoney.js";
+import { getCurrency } from "../../common/utils/getCurrency.js";
 import {
   getShippingPrice,
   SHIPPING_METHODS,
-} from "../utils/getShippingPrice.js";
-import { sendMail } from "../services/sendMail.js";
+} from "../../common/utils/getShippingPrice.js";
+import { sendMail } from "../../common/mail/sendMail.js";
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

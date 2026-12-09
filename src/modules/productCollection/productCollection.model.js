@@ -16,6 +16,6 @@ const productCollectionSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-const ProductCollection = mongoose.model("ProductCollection", productCollectionSchema);
+const productCollectionModel = mongoose.model("ProductCollection", productCollectionSchema);
 
-export default ProductCollection;
+export default productCollectionModel;

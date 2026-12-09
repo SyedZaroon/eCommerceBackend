@@ -1,21 +1,5 @@
 import mongoose from "mongoose";
-
-const paymentDetailsSchema = new mongoose.Schema(
-  {
-    transactionId: String,
-    gatewayReference: String,
-    gatewayResponse: {
-      eventId: String,
-      eventType: String,
-      responseCode: String,
-      paymentStatus: String,
-      currency: String,
-      amount: Number,
-    },
-    paidAt: Date,
-  },
-  { _id: false },
-);
+import { paymentSchema } from "../payment/payment.model.js";
 
 const orderSchema = new mongoose.Schema(
   {
@@ -79,7 +63,7 @@ const orderSchema = new mongoose.Schema(
       enum: ["Pending", "Paid", "Failed", "Refunded"],
       default: "Pending",
     },
-    paymentDetails: { type: paymentDetailsSchema, default: () => ({}) },
+    paymentDetails: { type: paymentSchema, default: () => ({}) },
     currency: {
       type: String,
       required: true,
@@ -145,6 +129,6 @@ orderSchema
 
 orderSchema.index({ createdAt: -1 });
 
-const Order = mongoose.model("Order", orderSchema);
+const orderModel = mongoose.model("Order", orderSchema);
 
-export default Order;
+export default orderModel;

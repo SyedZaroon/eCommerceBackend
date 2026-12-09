@@ -1,5 +1,5 @@
-import productCollection from "../models/productCollectionModel.js";
-import Product from "../models/productModel.js";
+import productCollection from "./productCollection.model.js";
+import Product from "../product/product.model.js";
 
 export const createProductCollection = async (req, res) => {
   try {

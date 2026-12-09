@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import Stripe from "stripe";
-import Order from "../models/orderModel.js";
-import { APPLICATIONS } from "../config/applications.js";
+import Order from "../order/order.model.js";
+import { APPLICATIONS } from "../../config/applications.js";
 
 let stripeClient;
 

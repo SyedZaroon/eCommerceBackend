@@ -1,5 +1,5 @@
-import transporter from "../config/mail.config.js";
-import { renderTemplate } from "../utils/renderTemplate.js";
+import transporter from "./mail.config.js";
+import { renderTemplate } from "./renderTemplate.js";
 
 
 export const sendMail = async ({

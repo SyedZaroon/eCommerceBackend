@@ -1,7 +1,7 @@
-import ProductCollection from "../models/productCollectionModel.js";
-import Product from "../models/productModel.js";
-import { convertToSlug } from "../utils/convertToSlug.js";
-import imagekit from "../utils/imagekit.js";
+import ProductCollection from "../productCollection/productCollection.model.js";
+import Product from "./product.model.js";
+import { convertToSlug } from "../../common/utils/convertToSlug.js";
+import imagekit from "../../common/media/imagekit.js";
 import mongoose from "mongoose";
 
 const getCollectionIds = (body) => {
